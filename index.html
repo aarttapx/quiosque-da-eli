@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function (c) { c.add("js"); try { if (localStorage.getItem("movimento") === "reduzido") c.add("calmo"); } catch (e) {} })(document.documentElement.classList)</script>
+  <title>Quiosque da Eli · Café e lanches no Shopping Premier, Paranavaí</title>
+  <meta name="description" content="Chegou a batata no pote no Quiosque da Eli. Bolo fresco todos os dias, café coado e prato feito no Shopping Premier, em Paranavaí. Segunda a sexta, das 8h às 18h. Encomendas pelo WhatsApp (44) 98836-4328.">
+  <meta property="og:title" content="Quiosque da Eli">
+  <meta property="og:description" content="Café coado, bolo, salgado, suco e prato feito no Shopping Premier, em Paranavaí.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://aarttapx.github.io/quiosque-da-eli/assets/frames/poster.jpg">
+  <meta property="og:url" content="https://aarttapx.github.io/quiosque-da-eli/">
+  <link rel="canonical" href="https://aarttapx.github.io/quiosque-da-eli/">
+  <meta name="theme-color" content="#1a120b">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Quiosque da Eli",
+    "telephone": "+55 44 98836-4328",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Manoel Ribas, 763, Shopping Premier",
+      "addressLocality": "Paranavaí",
+      "addressRegion": "PR",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    }
+  }
+  </script>
+</head>
+<body>
+
+<header class="topo no-filme">
+  <a href="#inicio" class="marca">
+    <img src="assets/logo.png" alt="" class="marca-logo" width="48" height="48">
+    <span class="marca-texto">Quiosque da Eli</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#encomenda">Encomendas</a>
+    <a href="#visita">Onde fica</a>
+  </nav>
+  <a class="botao botao--topo" href="#cardapio"><span>Fazer encomenda</span></a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+
+  <!-- ABERTURA: o filme anda com a rolagem -->
+  <section id="inicio" class="cine" style="--altura: 600svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+
+      <div class="momento momento--primeiro" data-de="0" data-ate="0.24" data-lado="esquerda">
+        <h1>Tem novidade no Quiosque da Eli</h1>
+        <p class="apoio depois">Chegou a batata no pote, pra matar a fome a qualquer hora</p>
+        <div class="acoes depois">
+          <a class="botao" href="#cardapio"><span>Ver cardápio</span></a>
+          <a class="botao botao--secundario" href="https://wa.me/5544988364328" data-whats target="_blank" rel="noopener"><span>Chamar no WhatsApp</span></a>
+        </div>
+      </div>
+      <div class="momento momento--direita" data-de="0.29" data-ate="0.47" data-lado="direita">
+        <p class="destaque">E continua tudo o que você já ama: bolos frescos todos os dias</p>
+      </div>
+      <div class="momento" data-de="0.52" data-ate="0.71" data-lado="esquerda">
+        <p class="destaque">Almoço caprichado</p>
+        <p class="apoio depois">Prato feito por R$&nbsp;25,00</p>
+      </div>
+      <div class="momento momento--direita" data-de="0.77" data-ate="1" data-lado="direita">
+        <p class="destaque">O café está pronto. Passa na Eli</p>
+        <p class="apoio depois">Shopping Premier, em Paranavaí</p>
+        <div class="depois"><a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Shopping%20Premier%2C%20Rua%20Manoel%20Ribas%2C%20763%2C%20Paranava%C3%AD%20-%20PR" target="_blank" rel="noopener"><span>Como chegar</span></a></div>
+      </div>
+
+      <div class="calma-filme"><button class="calma" type="button" data-calma>Reduzir animações</button></div>
+    </div>
+  </section>
+
+  <!-- Toldo do cardápio impresso: a assinatura da página -->
+  <div class="toldo" aria-hidden="true">
+    <svg width="100%" height="96" focusable="false">
+      <defs>
+        <pattern id="listras" width="160" height="96" patternUnits="userSpaceOnUse">
+          <path class="toldo-amarelo" d="M0 0h80v56a40 40 0 0 1-80 0z"/>
+          <path class="toldo-laranja" d="M80 0h80v56a40 40 0 0 1-80 0z"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="96" fill="url(#listras)"/>
+    </svg>
+  </div>
+
+  <section class="secao batata" data-secao="novidade">
+    <div class="contem batata-grade">
+      <div class="batata-texto" data-revelar>
+        <h2>Batata no pote</h2>
+        <p>A novidade do quiosque, coberta de batata palha. Dá para comer aqui no shopping ou encomendar.</p>
+        <p class="batata-preco">R$&nbsp;25,00</p>
+        <button class="botao" type="button" data-adicionar="Batata no pote"><span>Adicionar ao pedido</span></button>
+      </div>
+      <figure class="quadro batata-foto" data-revelar>
+        <div class="quadro-foto"><img src="assets/img/batata.webp" width="912" height="1054" alt="Pote de batata coberto de batata palha, com uma garfada cremosa sendo levantada" loading="lazy"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="frase" aria-label="Bolos">
+    <div class="contem">
+      <p class="frase-grande" data-acender>Bolo fresquinho todos os dias, pra comer com café ou levar inteiro</p>
+      <ul class="bolos" data-revelar>
+        <li><span>Fatia</span><span class="bolo-preco">R$&nbsp;10,00</span></li>
+        <li><span>Mini</span><span class="bolo-preco">R$&nbsp;15,00</span></li>
+        <li><span>No pote</span><span class="bolo-preco">R$&nbsp;15,00</span></li>
+        <li><span>Inteiro</span><span class="bolo-preco">R$&nbsp;30,00</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao galeria" data-secao="galeria" aria-label="Do almoço ao lanche">
+    <div class="contem galeria-grade">
+      <figure class="quadro quadro--grande" data-revelar>
+        <div class="quadro-foto"><img src="assets/img/omelete.webp" width="1179" height="1179" alt="Omelete dourado no prato e um copo alto de suco, em uma bandeja no balcão do quiosque" loading="lazy"></div>
+        <figcaption class="quadro-texto">
+          <h2>Omelete e suco na hora do almoço</h2>
+          <p>O omelete custa R$&nbsp;16,00 e o copo de suco, R$&nbsp;8,00. Quem chega com mais fome pede o prato feito, por R$&nbsp;25,00.</p>
+        </figcaption>
+      </figure>
+      <figure class="quadro quadro--menor" data-revelar>
+        <div class="quadro-foto"><img src="assets/img/croissant.webp" width="880" height="983" alt="Croissant dourado em um prato branco, com um copo de suco de laranja e uma lata de suco ao lado" loading="lazy"></div>
+        <figcaption class="quadro-texto">
+          <h2>Uma pausa entre uma loja e outra</h2>
+          <p>Pão de queijo por R$&nbsp;5,00 e suco no copo ou na jarra, para dividir.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cardapio" class="secao cafe" data-secao="lista">
+    <div class="contem cardapio-grade">
+      <div class="cardapio-lado">
+        <div>
+          <h2>Cardápio</h2>
+          <p>Toque no + para montar o pedido e mandar pelo WhatsApp.</p>
+        </div>
+        <nav class="grupos" aria-label="Grupos do cardápio">
+          <a href="#cafes">Cafés</a>
+          <a href="#lanches">Lanches</a>
+          <a href="#refeicao">Refeição</a>
+          <a href="#doces">Doces</a>
+          <a href="#sucos">Sucos</a>
+          <a href="#bebidas">Bebidas</a>
+        </nav>
+      </div>
+      <div>
+        <div class="grupo" id="cafes">
+          <h3>Cafés</h3>
+          <ul class="linhas">
+            <li class="prato" data-nome="Café coado pequeno" data-preco="4.00"><span class="prato-nome">Café coado pequeno</span><span class="preco">R$&nbsp;4,00</span></li>
+            <li class="prato" data-nome="Café coado grande" data-preco="6.00"><span class="prato-nome">Café coado grande</span><span class="preco">R$&nbsp;6,00</span></li>
+            <li class="prato" data-nome="Café com leite" data-preco="6.00"><span class="prato-nome">Café com leite</span><span class="preco">R$&nbsp;6,00</span></li>
+            <li class="prato" data-nome="Chocolate quente" data-preco="12.00"><span class="prato-nome">Chocolate quente</span><span class="preco">R$&nbsp;12,00</span></li>
+            <li class="prato" data-nome="Cappuccino" data-preco="15.00"><span class="prato-nome">Cappuccino&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;15,00</span></li>
+          </ul>
+        </div>
+        <div class="grupo" id="lanches">
+          <h3>Lanches</h3>
+          <ul class="linhas">
+            <li class="prato" data-nome="Pão de queijo" data-preco="5.00"><span class="prato-nome">Pão de queijo</span><span class="preco">R$&nbsp;5,00</span></li>
+            <li class="prato" data-nome="Bauru" data-preco="12.00"><span class="prato-nome">Bauru&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;12,00</span></li>
+            <li class="prato" data-nome="Sanduíche natural" data-preco="13.00"><span class="prato-nome">Sanduíche natural</span><span class="preco">R$&nbsp;13,00</span></li>
+            <li class="prato" data-nome="Salgado assado" data-preco="13.00"><span class="prato-nome">Salgado assado</span><span class="preco">R$&nbsp;13,00</span></li>
+          </ul>
+        </div>
+        <div class="grupo" id="refeicao">
+          <h3>Refeição</h3>
+          <ul class="linhas">
+            <li class="prato" data-nome="Prato feito" data-preco="25.00"><span class="prato-nome">Prato feito</span><span class="preco">R$&nbsp;25,00</span></li>
+            <li class="prato" data-nome="Omelete" data-preco="16.00"><span class="prato-nome">Omelete</span><span class="preco">R$&nbsp;16,00</span></li>
+            <li class="prato" data-nome="Salada no pote" data-preco="20.00"><span class="prato-nome">Salada no pote</span><span class="preco">R$&nbsp;20,00</span></li>
+            <li class="prato" data-nome="Batata no pote" data-preco="25.00"><span class="prato-nome">Batata no pote&ensp;<small>novidade</small>&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;25,00</span></li>
+          </ul>
+        </div>
+        <div class="grupo" id="doces">
+          <h3>Doces</h3>
+          <ul class="linhas">
+            <li class="prato" data-nome="Bolo (fatia)" data-preco="10.00"><span class="prato-nome">Bolo (fatia)</span><span class="preco">R$&nbsp;10,00</span></li>
+            <li class="prato" data-nome="Bolo mini" data-preco="15.00"><span class="prato-nome">Bolo mini</span><span class="preco">R$&nbsp;15,00</span></li>
+            <li class="prato" data-nome="Bolo inteiro" data-preco="30.00"><span class="prato-nome">Bolo inteiro&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;30,00</span></li>
+            <li class="prato" data-nome="Bolo de pote" data-preco="15.00"><span class="prato-nome">Bolo de pote</span><span class="preco">R$&nbsp;15,00</span></li>
+            <li class="prato" data-nome="Croissant chocolate" data-preco="15.00"><span class="prato-nome">Croissant chocolate&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;15,00</span></li>
+            <li class="prato" data-nome="Pão de mel" data-preco="12.00"><span class="prato-nome">Pão de mel</span><span class="preco">R$&nbsp;12,00</span></li>
+            <li class="prato" data-nome="Doce de leite" data-preco="6.00"><span class="prato-nome">Doce de leite</span><span class="preco">R$&nbsp;6,00</span></li>
+            <li class="prato" data-nome="Docinhos" data-preco="5.00"><span class="prato-nome">Docinhos</span><span class="preco">R$&nbsp;5,00</span></li>
+          </ul>
+        </div>
+        <div class="grupo" id="sucos">
+          <h3>Sucos</h3>
+          <ul class="linhas">
+            <li class="prato" data-nome="Suco no copo" data-preco="8.00"><span class="prato-nome">Copo</span><span class="preco">R$&nbsp;8,00</span></li>
+            <li class="prato" data-nome="Suco ao leite no copo" data-preco="10.00"><span class="prato-nome">Copo ao leite</span><span class="preco">R$&nbsp;10,00</span></li>
+            <li class="prato" data-nome="Jarra de suco" data-preco="16.00"><span class="prato-nome">Jarra</span><span class="preco">R$&nbsp;16,00</span></li>
+            <li class="prato" data-nome="Jarra de suco ao leite" data-preco="18.00"><span class="prato-nome">Jarra ao leite</span><span class="preco">R$&nbsp;18,00</span></li>
+          </ul>
+        </div>
+        <div class="grupo" id="bebidas">
+          <h3>Bebidas</h3>
+          <ul class="linhas">
+            <li class="prato" data-nome="Água" data-preco="3.00"><span class="prato-nome">Água</span><span class="preco">R$&nbsp;3,00</span></li>
+            <li class="prato" data-nome="Refrigerante 200 ml" data-preco="4.00"><span class="prato-nome">Refrigerante 200 ml</span><span class="preco">R$&nbsp;4,00</span></li>
+            <li class="prato" data-nome="Refrigerante lata" data-preco="6.00"><span class="prato-nome">Refrigerante lata</span><span class="preco">R$&nbsp;6,00</span></li>
+            <li class="prato" data-nome="Coca-Cola 1 litro" data-preco="10.00"><span class="prato-nome">Coca-Cola 1 litro</span><span class="preco">R$&nbsp;10,00</span></li>
+            <li class="prato" data-nome="Coca-Cola 2 litros" data-preco="15.00"><span class="prato-nome">Coca-Cola 2 litros</span><span class="preco">R$&nbsp;15,00</span></li>
+            <li class="prato" data-nome="H2O" data-preco="8.00"><span class="prato-nome">H2O</span><span class="preco">R$&nbsp;8,00</span></li>
+            <li class="prato" data-nome="Energético" data-preco="15.00"><span class="prato-nome">Energético</span><span class="preco">R$&nbsp;15,00</span></li>
+            <li class="prato" data-nome="Toddynho" data-preco="7.00"><span class="prato-nome">Toddynho</span><span class="preco">R$&nbsp;7,00</span></li>
+            <li class="prato" data-nome="Cerveja" data-preco="6.00"><span class="prato-nome">Cerveja</span><span class="preco">R$&nbsp;6,00</span></li>
+            <li class="prato" data-nome="Soda italiana" data-preco="14.00"><span class="prato-nome">Soda italiana</span><span class="preco">R$&nbsp;14,00</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="encomenda" class="secao" data-secao="encomenda">
+    <div class="contem pedido-grade">
+      <div data-revelar>
+        <h2>Seu pedido</h2>
+        <p class="pedido-dica">Escreva o que você quer e para quando. O WhatsApp abre com a mensagem pronta.</p>
+        <ul class="resumo"></ul>
+        <p class="resumo-total" hidden><span>Total pelo cardápio</span><span class="preco"></span></p>
+      </div>
+      <form class="form" novalidate data-revelar>
+        <div class="campo">
+          <label for="f-nome">Seu nome</label>
+          <input id="f-nome" name="nome" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="f-dia">Para quando</label>
+          <input id="f-dia" name="dia" autocomplete="off" aria-describedby="f-dia-ajuda" required>
+          <small id="f-dia-ajuda">Ex.: sexta, às 15h</small>
+        </div>
+        <div class="campo">
+          <label for="f-obs">Pedido ou observação</label>
+          <textarea id="f-obs" name="obs" rows="2" data-lenis-prevent></textarea>
+        </div>
+        <button type="submit" class="botao"><span>Enviar pelo WhatsApp</span></button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="visita" class="secao visita" data-secao="visita">
+    <div class="contem">
+      <h2 data-revelar>Rua Manoel Ribas, 763</h2>
+      <div class="visita-linha" data-revelar>
+        <dl>
+          <div><dt>Onde</dt><dd>Shopping Premier, Paranavaí, PR</dd></div>
+          <div><dt>Horário</dt><dd>Segunda a sexta, das 8h às 18h</dd></div>
+          <div><dt>WhatsApp</dt><dd><a class="link" data-whats target="_blank" rel="noopener" href="https://wa.me/5544988364328">(44) 98836-4328</a></dd></div>
+        </dl>
+        <div class="acoes"><a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Shopping%20Premier%2C%20Rua%20Manoel%20Ribas%2C%20763%2C%20Paranava%C3%AD%20-%20PR" target="_blank" rel="noopener"><span>Como chegar</span></a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape cafe">
+  <div class="toldo" aria-hidden="true">
+    <svg width="100%" height="96" focusable="false"><rect width="100%" height="96" fill="url(#listras)"/></svg>
+  </div>
+  <div class="contem rodape-dentro">
+    <p class="rodape-chamada">Passa na Eli</p>
+    <div class="rodape-linha">
+      <img src="assets/logo.png" alt="" width="88" height="88" loading="lazy">
+      <p>© <span data-ano>2026</span> Quiosque da Eli<br>Shopping Premier, Paranavaí, PR</p>
+      <button class="calma" type="button" data-calma>Reduzir animações</button>
+    </div>
+  </div>
+</footer>
+
+<div class="barra cafe" role="region" aria-label="Pedido em andamento">
+  <p class="barra-texto" aria-live="polite"></p>
+  <a class="botao" href="#encomenda"><span>Ver pedido</span></a>
+</div>
+
+<div class="flutuantes">
+  <button class="flutuante subir" type="button" aria-label="Voltar ao topo">
+    <svg class="anel" viewBox="0 0 52 52" aria-hidden="true"><circle class="anel-fundo" cx="26" cy="26" r="24"/><circle class="anel-cheio" cx="26" cy="26" r="24" pathLength="100"/></svg>
+    <svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  </button>
+  <a class="flutuante whats" data-whats target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" href="https://wa.me/5544988364328">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+  </a>
+</div>
+
+<script src="config.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
