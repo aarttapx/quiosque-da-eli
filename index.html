@@ -14,11 +14,10 @@
   <meta property="og:url" content="https://aarttapx.github.io/quiosque-da-eli/">
   <link rel="canonical" href="https://aarttapx.github.io/quiosque-da-eli/">
   <meta name="theme-color" content="#1a120b">
-  <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="icon" type="image/png" href="assets/icone.png">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fontes/alegreya-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fontes/onest-latin.woff2" crossorigin>
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">
   {
@@ -26,6 +25,7 @@
     "@type": "CafeOrCoffeeShop",
     "name": "Quiosque da Eli",
     "telephone": "+55 44 98836-4328",
+    "sameAs": ["https://www.instagram.com/quiosquedaeli/"],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Rua Manoel Ribas, 763, Shopping Premier",
@@ -46,7 +46,7 @@
 
 <header class="topo no-filme">
   <a href="#inicio" class="marca">
-    <img src="assets/logo.png" alt="" class="marca-logo" width="48" height="48">
+    <img src="assets/logo.webp" alt="" class="marca-logo" width="48" height="48">
     <span class="marca-texto">Quiosque da Eli</span>
   </a>
   <nav class="menu" id="menu" aria-label="Seções">
@@ -257,6 +257,7 @@
           <div><dt>Onde</dt><dd>Shopping Premier, Paranavaí, PR</dd></div>
           <div><dt>Horário</dt><dd>Segunda a sexta, das 8h às 18h</dd></div>
           <div><dt>WhatsApp</dt><dd><a class="link" data-whats target="_blank" rel="noopener" href="https://wa.me/5544988364328">(44) 98836-4328</a></dd></div>
+          <div><dt>Instagram</dt><dd><a class="link" target="_blank" rel="noopener" href="https://www.instagram.com/quiosquedaeli/">@quiosquedaeli</a></dd></div>
         </dl>
         <div class="acoes"><a class="botao botao--chegar" href="https://www.google.com/maps/search/?api=1&amp;query=Shopping%20Premier%2C%20Rua%20Manoel%20Ribas%2C%20763%2C%20Paranava%C3%AD%20-%20PR" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Como chegar</span></a></div>
       </div>
@@ -272,8 +273,8 @@
   <div class="contem rodape-dentro">
     <p class="rodape-chamada">Passa na Eli</p>
     <div class="rodape-linha">
-      <img src="assets/logo.png" alt="" width="88" height="88" loading="lazy">
-      <p>© <span data-ano>2026</span> Quiosque da Eli<br>Shopping Premier, Paranavaí, PR</p>
+      <img src="assets/logo.webp" alt="" width="88" height="88" loading="lazy">
+      <p>© <span data-ano>2026</span> Quiosque da Eli<br>Shopping Premier, Paranavaí, PR<br><a class="link" target="_blank" rel="noopener" href="https://www.instagram.com/quiosquedaeli/">Instagram @quiosquedaeli</a></p>
       <button class="calma" type="button" data-calma>Reduzir animações</button>
     </div>
   </div>

@@ -58,7 +58,7 @@
   /* ── O filme ──────────────────────────────────────────────────────────── */
   const cine = $(".cine");
   const canvas = cine && $(".cine-canvas", cine);
-  let filme = () => {};
+  let filme = () => false; // devolve true enquanto o filme ainda está chegando no quadro certo
   if (cine && canvas && S.frames && S.frames.total) {
     const ctx = canvas.getContext("2d", { alpha: false });
     const total = S.frames.total;
@@ -81,7 +81,13 @@
     const vistos = new Set();
     for (const passo of calmo ? [total] : [16, 8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!vistos.has(i)) { vistos.add(i); fila.push(i); }
     const proximo = () => { if (fila.length) carregar(fila.shift(), proximo); };
-    for (let n = 0; n < 6; n++) proximo();
+    // Os quadros começam a baixar quando o pôster já está na tela, para não disputar com ele
+    const comecar = () => { for (let n = 0; n < 6; n++) proximo(); };
+    const poster = $(".cine-poster", cine);
+    if (poster && !poster.complete) {
+      poster.addEventListener("load", comecar, { once: true });
+      poster.addEventListener("error", comecar, { once: true });
+    } else comecar();
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
     const maisProximo = (i) => {
@@ -110,7 +116,7 @@
 
     filme = () => {
       const r = cine.getBoundingClientRect();
-      if (r.bottom < -innerHeight) return;
+      if (r.bottom < -innerHeight) return false;
       const p = calmo ? 0 : limitar(-r.top / (cine.offsetHeight - innerHeight || 1));
       const alvo = Math.min(1, p / 0.94) * (total - 1); // a xícara cheia fica parada no fim
       atual += (alvo - atual) * (lenis ? 0.35 : 1);
@@ -124,6 +130,7 @@
         if (ativo) novoLado = m.dataset.lado;
       }
       if (novoLado !== lado) cine.dataset.lado = lado = novoLado;
+      return atual !== alvo;
     };
   }
 
@@ -193,12 +200,14 @@
 
   /* ── Botões magnéticos: puxam de leve na direção do mouse ─────────────── */
   const imas = mouse && !calmo ? $$(".botao, .flutuante").map((el) => ({ el, x: 0, y: 0, ax: 0, ay: 0 })) : [];
+  let mouseMexeu = false;
   if (imas.length) {
     let mx = -1e4, my = -1e4;
-    addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    raiz.addEventListener("pointerleave", () => { mx = my = -1e4; });
+    addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; mouseMexeu = true; }, { passive: true });
+    raiz.addEventListener("pointerleave", () => { mx = my = -1e4; mouseMexeu = true; });
     const alcance = 36;
-    imas.mover = () => {
+    imas.mover = () => { // devolve true enquanto algum botão ainda está se movendo
+      let andando = false;
       for (const m of imas) {
         const r = m.el.getBoundingClientRect();
         if (r.bottom < -60 || r.top > innerHeight + 60 || !r.width) { if (m.x || m.y) { m.x = m.y = 0; m.el.style.setProperty("--mx", "0px"); m.el.style.setProperty("--my", "0px"); } continue; }
@@ -209,18 +218,27 @@
         m.ax = perto ? limitar(dx * 0.28, -18, 18) : 0;
         m.ay = perto ? limitar(dy * 0.4, -14, 14) : 0;
         if (Math.abs(m.ax - m.x) + Math.abs(m.ay - m.y) < 0.05) { if (m.x === m.ax && m.y === m.ay) continue; m.x = m.ax; m.y = m.ay; }
-        else { m.x += (m.ax - m.x) * 0.16; m.y += (m.ay - m.y) * 0.16; }
+        else { m.x += (m.ax - m.x) * 0.16; m.y += (m.ay - m.y) * 0.16; andando = true; }
         m.el.style.setProperty("--mx", m.x.toFixed(2) + "px");
         m.el.style.setProperty("--my", m.y.toFixed(2) + "px");
       }
+      return andando;
     };
   }
 
+  // A cada quadro de tela, só mede a página se algo mudou: rolagem, mouse,
+  // tamanho da janela ou uma animação que ainda não terminou. Parado, não gasta nada.
+  let yVisto = NaN, filmeAndando = true, imaAndando = false;
+  const acordar = () => { filmeAndando = true; imaAndando = true; };
+  addEventListener("resize", acordar);
+  addEventListener("load", acordar);
   const ciclo = (t) => {
     if (lenis) lenis.raf(t);
-    filme();
+    const y = scrollY, rolou = y !== yVisto;
+    yVisto = y;
+    if (rolou || filmeAndando) filmeAndando = filme();
     aoRolar();
-    imas.mover && imas.mover();
+    if (imas.mover && (rolou || mouseMexeu || imaAndando)) { mouseMexeu = false; imaAndando = imas.mover(); }
     requestAnimationFrame(ciclo);
   };
   requestAnimationFrame(ciclo);
