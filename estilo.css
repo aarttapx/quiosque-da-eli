@@ -228,8 +228,8 @@ html:not(.js) .momento ~ .momento { display: none; }
 
 /* ── Bolos: a frase acende palavra por palavra ─────────────────────────── */
 .frase-grande {
-  font-family: var(--fonte-titulo); font-weight: 500; font-size: clamp(32px, 5.6vw, 92px);
-  line-height: 1; letter-spacing: -0.025em; color: var(--texto); max-width: 13ch; text-wrap: balance;
+  font-family: var(--fonte-titulo); font-weight: 500; font-size: clamp(26px, 3.4vw, 54px);
+  line-height: 1; letter-spacing: -0.025em; color: var(--texto); max-width: 24ch; text-wrap: balance;
 }
 .bolos { list-style: none; margin: clamp(56px, 9vw, 128px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--linha-forte); }
 .bolos li { padding: var(--e5) var(--e5) 0 0; }
@@ -254,13 +254,13 @@ html:not(.js) .momento ~ .momento { display: none; }
 /* ── Batata no pote: a novidade, com a foto encostada na borda direita ─── */
 .batata { padding-bottom: 0; }
 .batata-grade { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-.batata-texto h2 { font-size: clamp(36px, 5.6vw, 88px); line-height: 0.94; margin-bottom: var(--e5); }
+.batata-texto h2 { font-size: clamp(30px, 3.6vw, 56px); line-height: 0.94; margin-bottom: var(--e5); }
 .batata-texto p { max-width: 34ch; }
 .batata-texto .batata-chamada { font-family: var(--fonte-titulo); font-size: clamp(17px, 1.45vw, 22px); line-height: 1.2; color: var(--acento); margin-bottom: var(--e4); }
 .batata-texto .batata-preco { font-family: var(--fonte-titulo); font-size: clamp(28px, 3.2vw, 47px); line-height: 1; letter-spacing: -0.02em; color: var(--acento); font-variant-numeric: lining-nums; margin-block: var(--e5) var(--e6); }
 /* Foto da batata: cartão inclinado que "assenta" ao aparecer, com selo de novidade girando */
 .batata-foto {
-  position: relative; justify-self: center; width: min(100%, 420px);
+  position: relative; justify-self: center; width: min(100%, 360px);
   rotate: -3deg; filter: drop-shadow(0 24px 30px rgb(59 36 25 / 0.26));
   transition: rotate 1400ms var(--ease);
 }
@@ -270,7 +270,7 @@ html:not(.js) .momento ~ .momento { display: none; }
 .js .batata-foto.visto .quadro-foto { clip-path: inset(0 round 22px); }
 .batata-foto .quadro-foto img { object-position: 50% 10%; transform: scale(1.07) translateY(calc(var(--desvio, 0%) * 0.5)); transition: scale 800ms var(--ease); }
 .selo {
-  position: absolute; top: -40px; left: -44px; width: 116px; aspect-ratio: 1; border-radius: 50%;
+  position: absolute; top: -36px; left: -40px; width: 104px; aspect-ratio: 1; border-radius: 50%;
   display: grid; place-items: center; background: var(--acento); color: var(--fundo);
   transition: scale 700ms var(--ease) 700ms;
 }
@@ -437,10 +437,10 @@ html:not(.js) .barra, html:not(.js) .subir, html:not(.js) .calma { display: none
 
   .toldo { height: 96px; }
   .batata-grade { grid-template-columns: minmax(0, 1fr); }
-  .batata-foto { order: -1; width: min(74%, 340px); margin-top: 28px; }
-  .selo { width: 92px; top: -30px; left: -34px; }
+  .batata-foto { order: -1; width: min(64%, 300px); margin-top: 28px; }
+  .selo { width: 82px; top: -26px; left: -30px; }
   .selo text { font-size: 10px; }
-  .selo-meio { font-size: 20px; }
+  .selo-meio { font-size: 18px; }
   .bolos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--e5); }
   .quadro--grande { grid-column: 1 / -1; margin-right: calc(var(--gutter) * 2); margin-left: calc(var(--gutter) * -1); }
   .quadro--grande .quadro-texto { padding-left: var(--gutter); }
@@ -488,3 +488,9 @@ html:not(.js) .barra, html:not(.js) .subir, html:not(.js) .calma { display: none
 .calmo .quadro-foto img { transform: none; }
 .calmo .cine { height: 100svh; }
 .calmo .momento ~ .momento { display: none; }
+
+/* No celular, os títulos da batata e dos bolos ficam no tamanho anterior (pedido do cliente) */
+@media (max-width: 760px) {
+  .batata-texto h2 { font-size: clamp(36px, 5.6vw, 88px); }
+  .frase-grande { font-size: clamp(32px, 5.6vw, 92px); max-width: 13ch; }
+}
