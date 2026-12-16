@@ -219,8 +219,13 @@ html:not(.js) .momento ~ .momento { display: none; }
 /* ── Toldo: a assinatura da página, abre conforme a rolagem ────────────── */
 .toldo { height: 96px; overflow: hidden; position: relative; z-index: 1; }
 .toldo svg { display: block; transform-origin: top; transform: scaleY(var(--abre, 1)); }
-.toldo-laranja { fill: var(--toldo-laranja); }
-.toldo-amarelo { fill: var(--toldo-amarelo); }
+.toldo-laranja { fill: url(#degrade-laranja); }
+.toldo-amarelo { fill: url(#degrade-amarelo); }
+/* O fim do filme escurece aos poucos até encostar no toldo */
+.cine::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cafe) 55%, transparent) 55%, var(--cafe));
+}
 
 /* ── Entradas ──────────────────────────────────────────────────────────── */
 .js [data-revelar] { opacity: 0; transform: translateY(28px); transition: opacity var(--lento) var(--ease), transform var(--lento) var(--ease); }
@@ -478,6 +483,7 @@ html:not(.js) .barra, html:not(.js) .subir, html:not(.js) .calma { display: none
   .calma-filme { top: calc(var(--topo-altura) + 4px); bottom: auto; }
 
   .toldo { height: 96px; }
+  .cine::after { display: none; } /* no celular o fim do filme já é café liso */
   .batata-grade { grid-template-columns: minmax(0, 1fr); }
   .batata-foto { order: -1; width: min(64%, 300px); margin-top: 28px; }
   .selo { width: 82px; top: -26px; left: -30px; }
