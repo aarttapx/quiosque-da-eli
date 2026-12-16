@@ -159,8 +159,8 @@
         <div class="grupo" id="cafes">
           <h3>Cafés</h3>
           <ul class="linhas">
-            <li class="prato" data-nome="Café coado pequeno" data-preco="4.00"><span class="prato-nome">Café coado pequeno</span><span class="preco">R$&nbsp;4,00</span></li>
-            <li class="prato" data-nome="Café coado grande" data-preco="6.00"><span class="prato-nome">Café coado grande</span><span class="preco">R$&nbsp;6,00</span></li>
+            <li class="prato" data-nome="Café coado pequeno" data-preco="4.00" data-foto="assets/img/cafe-pequeno.webp" data-alt="Café coado pequeno na xícara de vidro, sobre a mesa de granito do quiosque"><span class="prato-nome"><img class="prato-mini" src="assets/img/cafe-pequeno-mini.webp" width="240" height="240" alt="" loading="lazy">Café coado pequeno</span><span class="preco">R$&nbsp;4,00</span></li>
+            <li class="prato" data-nome="Café coado grande" data-preco="6.00" data-foto="assets/img/cafe-grande.webp" data-alt="Café coado grande na xícara de vidro com pé, sobre a mesa de granito do quiosque"><span class="prato-nome"><img class="prato-mini" src="assets/img/cafe-grande-mini.webp" width="240" height="240" alt="" loading="lazy">Café coado grande</span><span class="preco">R$&nbsp;6,00</span></li>
             <li class="prato" data-nome="Café com leite" data-preco="6.00"><span class="prato-nome">Café com leite</span><span class="preco">R$&nbsp;6,00</span></li>
             <li class="prato" data-nome="Chocolate quente" data-preco="12.00"><span class="prato-nome">Chocolate quente</span><span class="preco">R$&nbsp;12,00</span></li>
             <li class="prato" data-nome="Cappuccino" data-preco="15.00"><span class="prato-nome">Cappuccino&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;15,00</span></li>
@@ -170,7 +170,7 @@
           <h3>Lanches</h3>
           <ul class="linhas">
             <li class="prato" data-nome="Pão de queijo" data-preco="5.00"><span class="prato-nome">Pão de queijo</span><span class="preco">R$&nbsp;5,00</span></li>
-            <li class="prato" data-nome="Bauru" data-preco="12.00"><span class="prato-nome">Bauru&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;12,00</span></li>
+            <li class="prato" data-nome="Bauru" data-preco="12.00" data-foto="assets/img/bauru.webp" data-alt="Bauru no pão tostado, servido no prato com guardanapo"><span class="prato-nome"><img class="prato-mini" src="assets/img/bauru-mini.webp" width="240" height="240" alt="" loading="lazy">Bauru&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;12,00</span></li>
             <li class="prato" data-nome="Sanduíche natural" data-preco="13.00"><span class="prato-nome">Sanduíche natural</span><span class="preco">R$&nbsp;13,00</span></li>
             <li class="prato" data-nome="Salgado assado" data-preco="13.00"><span class="prato-nome">Salgado assado</span><span class="preco">R$&nbsp;13,00</span></li>
           </ul>
@@ -181,7 +181,7 @@
             <li class="prato" data-nome="Prato feito" data-preco="25.00"><span class="prato-nome">Prato feito</span><span class="preco">R$&nbsp;25,00</span></li>
             <li class="prato" data-nome="Omelete" data-preco="16.00"><span class="prato-nome">Omelete</span><span class="preco">R$&nbsp;16,00</span></li>
             <li class="prato" data-nome="Salada no pote" data-preco="20.00"><span class="prato-nome">Salada no pote</span><span class="preco">R$&nbsp;20,00</span></li>
-            <li class="prato" data-nome="Batata no pote" data-preco="25.00"><span class="prato-nome">Batata no pote&ensp;<small>novidade</small>&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;25,00</span></li>
+            <li class="prato" data-nome="Batata no pote" data-preco="25.00" data-foto="assets/img/batata.webp" data-alt="Pote de batata coberto de batata palha"><span class="prato-nome"><img class="prato-mini" src="assets/img/batata-mini.webp" width="240" height="240" alt="" loading="lazy">Batata no pote&ensp;<small>novidade</small>&ensp;<small>mais pedido</small></span><span class="preco">R$&nbsp;25,00</span></li>
           </ul>
         </div>
         <div class="grupo" id="doces">
@@ -283,6 +283,18 @@
     </div>
   </div>
 </footer>
+
+<!-- Foto do produto que acabou de entrar no pedido -->
+<div class="adicionado" role="status" aria-live="polite">
+  <div class="adicionado-cartao">
+    <div class="adicionado-foto"><img alt="" width="800" height="800" decoding="async"></div>
+    <div class="adicionado-texto">
+      <p class="adicionado-nome"></p>
+      <p class="adicionado-info"></p>
+    </div>
+    <button class="adicionado-fechar" type="button" aria-label="Fechar foto"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/></svg></button>
+  </div>
+</div>
 
 <div class="barra cafe" role="region" aria-label="Pedido em andamento">
   <p class="barra-texto" aria-live="polite"></p>

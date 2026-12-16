@@ -298,6 +298,32 @@
     recalcular();
   };
 
+  /* ── Foto do produto ao adicionar ─────────────────────────────────────── */
+  const cartao = $(".adicionado"), cartaoImg = $(".adicionado-foto img"), cartaoNome = $(".adicionado-nome"), cartaoInfo = $(".adicionado-info");
+  let cartaoTempo = 0, cartaoParado = false;
+  const fecharCartao = () => { clearTimeout(cartaoTempo); cartao.classList.remove("aberto"); };
+  const agendarFechar = () => { clearTimeout(cartaoTempo); if (!cartaoParado) cartaoTempo = setTimeout(fecharCartao, 3200); };
+  const mostrarFoto = (li, info, ok) => {
+    const trocar = cartaoImg.getAttribute("src") !== li.dataset.foto;
+    if (trocar) { cartaoImg.src = li.dataset.foto; cartaoImg.alt = li.dataset.alt || li.dataset.nome; }
+    cartaoNome.textContent = li.dataset.nome;
+    cartaoInfo.textContent = info;
+    cartaoInfo.classList.toggle("ok", ok);
+    // reinicia a entrada quando outro produto chega com o cartão já aberto
+    if (trocar && cartao.classList.contains("aberto") && !calmo) { cartao.classList.remove("aberto"); void cartao.offsetWidth; }
+    cartao.classList.add("aberto");
+    agendarFechar();
+  };
+  $(".adicionado-fechar").addEventListener("click", fecharCartao);
+  cartao.addEventListener("pointerenter", () => { cartaoParado = true; clearTimeout(cartaoTempo); });
+  cartao.addEventListener("pointerleave", () => { cartaoParado = false; agendarFechar(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") fecharCartao(); });
+  // Baixa as fotos grandes quando o cardápio chega perto, para o cartão abrir já com a imagem
+  if ("IntersectionObserver" in window) {
+    const pre = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { $$(".prato[data-foto]").forEach((li) => { new Image().src = li.dataset.foto; }); pre.disconnect(); } }, { rootMargin: "600px 0px" });
+    pre.observe(cardapio);
+  }
+
   const icone = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/></svg>`;
   $$(".prato").forEach((li) => {
     const nome = li.dataset.nome, preco = Math.round(+li.dataset.preco * 100);
@@ -315,10 +341,14 @@
       li.classList.toggle("escolhido", qtd > 0);
       if (!qtd) mais.focus({ preventScroll: true });
       atualizarPedido();
+      if (li.dataset.foto && d > 0) mostrarFoto(li, qtd === 1 ? "Adicionado ao pedido" : `Adicionado · ${qtd} no pedido`, true);
+      else if (li.dataset.foto && cartaoNome.textContent === nome) fecharCartao();
     };
     menos.addEventListener("click", () => mudar(-1));
     mais.addEventListener("click", () => mudar(1));
     li.append(conta);
+    const mini = $(".prato-mini", li);
+    if (mini) mini.addEventListener("click", () => mostrarFoto(li, `${$(".preco", li).textContent} · toque no + para pedir`, false));
   });
   atualizarPedido();
   // Atalho fora do cardápio (seção da batata): soma 1 no mesmo item da lista

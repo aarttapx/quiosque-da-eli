@@ -326,6 +326,48 @@ html:not(.js) [data-adicionar] { display: none; }
 .conta svg { width: 16px; height: 16px; }
 .conta output { min-width: 44px; text-align: center; color: var(--texto); font-variant-numeric: tabular-nums lining-nums; }
 .conta:not(.tem) .menos, .conta:not(.tem) output { display: none; }
+/* Miniatura dos itens com foto */
+.prato-nome:has(.prato-mini) { position: relative; display: block; min-height: 46px; padding-left: 60px; align-content: center; }
+.prato-mini {
+  position: absolute; left: 0; top: calc(50% - 23px); width: 46px; height: 46px; object-fit: cover;
+  border-radius: 12px; cursor: zoom-in; background: var(--superficie);
+  transition: transform 420ms var(--ease);
+}
+@media (hover: hover) { .prato:hover .prato-mini { transform: rotate(-4deg) scale(1.08); } }
+
+/* Cartão com a foto do produto que acabou de entrar no pedido */
+.adicionado {
+  position: fixed; z-index: 56; left: 50%; bottom: calc(max(20px, env(safe-area-inset-bottom)) + 76px);
+  width: min(300px, calc(100vw - 40px)); pointer-events: none;
+  transform: translate(-50%, 0);
+}
+.adicionado-cartao {
+  position: relative; padding: 10px 10px 16px; border-radius: 20px;
+  background: #fff6e5; color: #3b2419;
+  box-shadow: 0 30px 60px -18px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(59 36 25 / 0.12);
+  opacity: 0; visibility: hidden; transform: translateY(28px) scale(0.92); transform-origin: 50% 100%;
+  transition: opacity 260ms var(--ease), transform 600ms var(--ease), visibility 0s 600ms;
+}
+.adicionado.aberto .adicionado-cartao {
+  opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+  transition: opacity 260ms var(--ease), transform 600ms cubic-bezier(.2, 1.3, .3, 1), visibility 0s;
+}
+.adicionado-foto { aspect-ratio: 1; overflow: hidden; border-radius: 13px; background: #fdecd0; }
+.adicionado-foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1200ms var(--ease); }
+.adicionado.aberto .adicionado-foto img { transform: scale(1); }
+.adicionado-texto { padding: 14px 6px 0; }
+.adicionado-nome { font-family: var(--fonte-titulo); font-size: 22px; line-height: 1.15; color: #3b2419; }
+.adicionado-info { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; color: #5f4536; }
+.adicionado-info.ok::before {
+  content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%;
+  background: #1b7f3b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.adicionado-fechar {
+  position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 0; border-radius: 50%; background: rgb(26 18 11 / 0.55); color: #fff3df; backdrop-filter: blur(6px);
+}
+.adicionado-fechar:hover { background: rgb(26 18 11 / 0.8); }
+.adicionado-fechar svg { width: 14px; height: 14px; }
 
 /* ── Pedido ────────────────────────────────────────────────────────────── */
 .pedido-grade { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(48px, 8vw, 128px); align-items: start; }
@@ -462,6 +504,9 @@ html:not(.js) .barra, html:not(.js) .subir, html:not(.js) .calma { display: none
   .prato { column-gap: var(--e3); }
   .conta { width: auto; }
   .conta output { min-width: 32px; }
+  .prato-nome:has(.prato-mini) { min-height: 40px; padding-left: 52px; }
+  .prato-mini { width: 40px; height: 40px; top: calc(50% - 20px); border-radius: 10px; }
+  .adicionado { width: min(260px, calc(100vw - 40px)); }
   .visita-linha { grid-template-columns: minmax(0, 1fr); gap: var(--e5); }
   .barra { left: 12px; right: 12px; justify-content: space-between; gap: var(--e3); transform: none; }
   .js .barra:not(.visivel) { transform: translateY(130%); }
@@ -486,6 +531,7 @@ html:not(.js) .barra, html:not(.js) .subir, html:not(.js) .calma { display: none
 .calmo .selo { scale: 1 !important; }
 .calmo .selo svg { animation: none; }
 .calmo .quadro-foto img { transform: none; }
+.calmo .adicionado-cartao, .calmo .adicionado-foto img { transform: none !important; }
 .calmo .cine { height: 100svh; }
 .calmo .momento ~ .momento { display: none; }
 
