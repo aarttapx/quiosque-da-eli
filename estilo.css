@@ -441,6 +441,10 @@ html:not(.js) .barra, html:not(.js) .subir, html:not(.js) .calma { display: none
 .whats { background: var(--whats); color: var(--whats-icone); }
 .whats:hover { background: var(--whats-hover); }
 .whats svg { width: 26px; height: 26px; }
+.insta { background: radial-gradient(circle at 30% 110%, #fdc468 0%, #f77737 22%, #e1306c 52%, #c13584 72%, #833ab4 100%); color: #fff; }
+.insta { transition: filter var(--rapido) var(--ease), transform var(--rapido) var(--ease); }
+.insta:hover { filter: brightness(0.92); }
+.insta svg { width: 25px; height: 25px; }
 .subir { background: var(--cafe); color: var(--cafe-texto); }
 .subir:hover { background: var(--cafe-2); }
 .subir .anel { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
