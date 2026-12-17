@@ -156,11 +156,11 @@
       yDirecao = y;
     }
 
-    const rc = cardapio.getBoundingClientRect();
-    const noCardapio = innerWidth <= 900 && rc.top < vh * 0.6 && rc.bottom > vh * 0.4;
     const rf = formEl.getBoundingClientRect();
     const noForm = rf.top < vh * 0.85 && rf.bottom > 0;
-    flutuantes.classList.toggle("visivel", !noFilme && !noCardapio && !(noForm && innerWidth <= 900));
+    // No celular os botões só saem da frente enquanto se digita no pedido (teclado aberto)
+    const digitando = innerWidth <= 900 && formEl.contains(document.activeElement) && document.activeElement.matches("input, textarea, select");
+    flutuantes.classList.toggle("visivel", !noFilme && !digitando);
     const mostrarBarra = pedidoAberto && !noFilme && !noForm;
     barra.classList.toggle("visivel", mostrarBarra);
     raiz.classList.toggle("com-barra", mostrarBarra);
@@ -197,6 +197,8 @@
   const recalcular = () => { ultimoY = -1; aoRolar(); };
   addEventListener("resize", recalcular);
   addEventListener("load", recalcular);
+  formEl.addEventListener("focusin", recalcular);
+  formEl.addEventListener("focusout", () => setTimeout(recalcular));
 
   /* ── Botões magnéticos: puxam de leve na direção do mouse ─────────────── */
   const imas = mouse && !calmo ? $$(".botao, .flutuante").map((el) => ({ el, x: 0, y: 0, ax: 0, ay: 0 })) : [];
