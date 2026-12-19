@@ -195,11 +195,15 @@
     let g = grupos[0];
     for (const x of grupos) if (x.getBoundingClientRect().top < vh * 0.4) g = x;
     if (g !== grupoAtual) {
+      const primeiraVez = grupoAtual === null;
       grupoAtual = g;
       for (const a of atalhos) {
         const ativo = a.getAttribute("href") === "#" + g.id;
         a.setAttribute("aria-current", String(ativo));
-        if (ativo && innerWidth <= 900) a.parentElement.scrollTo({ left: a.offsetLeft - 20, behavior: calmo ? "auto" : "smooth" });
+        // Só rola a barra de atalhos quando o grupo muda de verdade e o atalho não está no lugar.
+        // Rolar na abertura da página faz o Chrome parar de medir o LCP (PageSpeed fica sem nota).
+        const barraAtalhos = a.parentElement, esquerda = Math.max(0, a.offsetLeft - 20);
+        if (ativo && !primeiraVez && innerWidth <= 900 && Math.abs(barraAtalhos.scrollLeft - esquerda) > 1) barraAtalhos.scrollTo({ left: esquerda, behavior: calmo ? "auto" : "smooth" });
       }
     }
   };
