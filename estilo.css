@@ -149,6 +149,8 @@ button { font: inherit; color: inherit; }
   transition: background-color var(--medio) var(--ease), border-color var(--medio) var(--ease), transform var(--medio) var(--ease);
 }
 .topo.rolou { background: var(--fundo); border-color: var(--linha); }
+/* Sobre o filme, o topo leva a própria sombra café: nome e menu ficam legíveis em qualquer quadro */
+.topo.no-filme { background: linear-gradient(to bottom, color-mix(in srgb, var(--cafe) 45%, transparent), transparent) border-box no-repeat; }
 .topo.guardado:not(:focus-within) { transform: translateY(-101%); }
 html:not(.js) .topo { position: absolute; }
 .marca { text-decoration: none; display: flex; align-items: center; gap: var(--e3); margin-right: auto; color: var(--texto); }

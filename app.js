@@ -81,13 +81,21 @@
     const vistos = new Set();
     for (const passo of calmo ? [total] : [16, 8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!vistos.has(i)) { vistos.add(i); fila.push(i); }
     const proximo = () => { if (fila.length) carregar(fila.shift(), proximo); };
-    // Os quadros começam a baixar quando o pôster já está na tela, para não disputar com ele
-    const comecar = () => { for (let n = 0; n < 6; n++) proximo(); };
-    const poster = $(".cine-poster", cine);
-    if (poster && !poster.complete) {
-      poster.addEventListener("load", comecar, { once: true });
-      poster.addEventListener("error", comecar, { once: true });
-    } else comecar();
+    // Os quadros (vários MB) só começam a baixar depois que a página abriu, para não
+    // disputar a rede com o pôster e o título: no primeiro toque, rolagem ou tecla,
+    // ou sozinhos 2,5 s depois do carregamento. Até lá o pôster ocupa a tela.
+    const gatilhos = ["scroll", "wheel", "touchstart", "pointerdown", "pointermove", "keydown"];
+    let comecou = false;
+    const comecar = () => {
+      if (comecou) return;
+      comecou = true;
+      gatilhos.forEach((e) => removeEventListener(e, comecar));
+      for (let n = 0; n < 6; n++) proximo();
+    };
+    gatilhos.forEach((e) => addEventListener(e, comecar, { passive: true }));
+    const aguardar = () => setTimeout(comecar, 2500);
+    if (document.readyState === "complete") aguardar();
+    else addEventListener("load", aguardar, { once: true });
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
     const maisProximo = (i) => {
@@ -181,7 +189,8 @@
       if (!palavras.length) continue;
       const r = el.getBoundingClientRect();
       const p = limitar((vh * 0.9 - r.top) / (vh * 0.35 + r.height * 0.6)) * (palavras.length + 2);
-      palavras.forEach((s, i) => { s.style.opacity = (0.16 + 0.84 * limitar((p - i) / 2)).toFixed(3); });
+      // Apagada, a palavra ainda fica legível (contraste mínimo de 3:1 para texto grande)
+      palavras.forEach((s, i) => { s.style.opacity = (0.54 + 0.46 * limitar((p - i) / 2)).toFixed(3); });
     }
     let g = grupos[0];
     for (const x of grupos) if (x.getBoundingClientRect().top < vh * 0.4) g = x;
