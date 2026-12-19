@@ -142,31 +142,53 @@ button { font: inherit; color: inherit; }
 
 /* ── Topo ──────────────────────────────────────────────────────────────── */
 .topo {
+  --topo-x: max(var(--gutter), calc((100vw - var(--largura)) / 2 + var(--gutter)));
+  --pilula-x: max(8px, calc(var(--topo-x) - 10px));
   position: fixed; inset: 0 0 auto; z-index: 50; min-height: var(--topo-altura);
   display: flex; align-items: center; gap: var(--e6);
-  padding: var(--e3) max(var(--gutter), calc((100vw - var(--largura)) / 2 + var(--gutter)));
-  border-bottom: 1px solid transparent;
-  transition: background-color var(--medio) var(--ease), border-color var(--medio) var(--ease), transform var(--medio) var(--ease);
+  padding: var(--e3) var(--topo-x);
+  isolation: isolate;
+  transition: transform var(--medio) var(--ease);
 }
-.topo.rolou { background: var(--fundo); border-color: var(--linha); }
+/* Depois do filme o topo vira uma pílula creme que flutua solta da borda, com vidro fosco */
+.topo::before {
+  content: ""; position: absolute; z-index: -1; inset: 8px var(--pilula-x);
+  border-radius: 999px; border: 1px solid var(--linha);
+  background: color-mix(in srgb, var(--fundo) 93%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 14px 36px -16px rgb(59 36 25 / 0.38), 0 2px 6px -2px rgb(59 36 25 / 0.12);
+  opacity: 0; transform: translateY(-8px) scale(0.985);
+  transition: opacity var(--medio) var(--ease), transform var(--medio) var(--ease);
+  pointer-events: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topo::before { background: color-mix(in srgb, var(--fundo) 97%, transparent); }
+}
+.topo.rolou::before { opacity: 1; transform: none; }
 /* Sobre o filme, o topo leva a própria sombra café: nome e menu ficam legíveis em qualquer quadro */
 .topo.no-filme { background: linear-gradient(to bottom, color-mix(in srgb, var(--cafe) 45%, transparent), transparent) border-box no-repeat; }
 .topo.guardado:not(:focus-within) { transform: translateY(-101%); }
 html:not(.js) .topo { position: absolute; }
 .marca { text-decoration: none; display: flex; align-items: center; gap: var(--e3); margin-right: auto; color: var(--texto); }
-.marca-logo { width: 48px; height: 48px; }
+.marca-logo { width: 48px; height: 48px; border-radius: 50%; transition: width var(--medio) var(--ease), height var(--medio) var(--ease); }
+.topo.rolou .marca-logo { width: 40px; height: 40px; }
 .marca-texto { font-family: var(--fonte-titulo); font-size: 20px; line-height: 1; white-space: nowrap; }
-.menu { display: flex; gap: var(--e6); align-items: center; font-size: 13px; }
+.menu { display: flex; gap: var(--e1); align-items: center; font-size: 13px; }
 .menu a {
-  text-decoration: none; color: var(--texto); padding-block: var(--e2);
-  background: linear-gradient(var(--acento), var(--acento)) no-repeat left bottom / 0% 2px;
-  transition: background-size 360ms var(--ease);
+  text-decoration: none; color: var(--texto); padding: var(--e2) 14px; border-radius: 999px;
+  transition: background-color var(--rapido) var(--ease), color var(--rapido) var(--ease);
 }
-.menu a:hover { background-size: 100% 2px; }
-.botao--topo { min-height: 44px; padding: var(--e2) 20px; font-size: 13px; }
+.menu a:hover { background-color: color-mix(in srgb, var(--acento) 12%, transparent); }
+/* A seção em que a pessoa está fica marcada, com um pontinho do toldo */
+.menu a[aria-current] { background-color: color-mix(in srgb, var(--acento) 16%, transparent); }
+.menu a[aria-current]::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; vertical-align: 0.1em;
+  border-radius: 50%; background: var(--toldo-laranja);
+}
+.botao--topo { min-height: 44px; padding: var(--e2) 20px; font-size: 13px; border-radius: 999px; }
 .menu-botao {
   display: none; font: 500 14px/1 var(--fonte-texto); color: var(--texto); cursor: pointer; min-height: 44px;
-  background: transparent; border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: var(--e3) var(--e4);
+  background: transparent; border: 1px solid var(--linha-forte); border-radius: 999px; padding: var(--e3) 18px;
 }
 
 /* ── Abertura: o filme anda com a rolagem ──────────────────────────────── */
@@ -475,10 +497,16 @@ html:not(.js) .barra, html:not(.js) .subir, html:not(.js) .calma { display: none
   .visita-linha .acoes { grid-column: 1 / -1; }
 }
 @media (max-width: 900px) {
-  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start;
-    gap: var(--e2); padding: var(--e4) var(--gutter) var(--e5); background-color: var(--fundo); border-bottom: 1px solid var(--linha); }
-  .menu a { font-family: var(--fonte-titulo); font-size: 22px; }
+  /* No celular o menu abre como um cartão logo abaixo da pílula */
+  .menu { display: none; position: absolute; top: calc(100% - 2px); left: var(--pilula-x); right: var(--pilula-x);
+    flex-direction: column; align-items: stretch; gap: 2px; padding: var(--e2);
+    background-color: var(--fundo); border: 1px solid var(--linha); border-radius: 24px;
+    box-shadow: 0 20px 44px -18px rgb(26 18 11 / 0.5); }
+  .menu a { font-family: var(--fonte-titulo); font-size: 22px; padding: var(--e3) var(--e4); border-radius: 16px; }
+  .menu a[aria-current]::before { width: 8px; height: 8px; margin-right: 12px; }
+  .menu.aberto { animation: menu-abre 320ms var(--ease); }
   .menu.aberto { display: flex; }
+  @keyframes menu-abre { from { opacity: 0; transform: translateY(-6px); } }
   .menu-botao { display: inline-flex; align-items: center; }
   .botao--topo { display: none; }
 
@@ -573,7 +601,7 @@ html:not(.js) .barra, html:not(.js) .subir, html:not(.js) .calma { display: none
 .calmo .batata-foto .quadro-foto { clip-path: inset(0 round 22px) !important; }
 .calmo .batata-foto { rotate: -3deg !important; }
 .calmo .selo { scale: 1 !important; }
-.calmo .selo svg { animation: none; }
+.calmo .selo svg, .calmo .menu.aberto { animation: none; }
 .calmo .quadro-foto img { transform: none; }
 .calmo .adicionado-cartao, .calmo .adicionado-foto img { transform: none !important; }
 .calmo .cine { height: 100svh; }

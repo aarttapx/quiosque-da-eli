@@ -150,6 +150,7 @@
   const grupos = $$(".grupo");
   const atalhos = $$(".grupos a");
   let ultimoY = -1, yDirecao = scrollY, pedidoAberto = false, grupoAtual = null;
+  const secoesMenu = $$("a", menu).map((a) => [a, $(a.getAttribute("href"))]).filter(([, s]) => s);
 
   const aoRolar = () => {
     const y = scrollY, vh = innerHeight;
@@ -163,6 +164,11 @@
       topo.classList.toggle("guardado", !noFilme && y > yDirecao && !menu.classList.contains("aberto"));
       yDirecao = y;
     }
+    // Marca no menu a seção que está na tela
+    secoesMenu.forEach(([a, s]) => {
+      const r = s.getBoundingClientRect(), aqui = r.top <= vh * 0.35 && r.bottom > vh * 0.35;
+      if (a.hasAttribute("aria-current") !== aqui) aqui ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
+    });
 
     const rf = formEl.getBoundingClientRect();
     const noForm = rf.top < vh * 0.85 && rf.bottom > 0;
